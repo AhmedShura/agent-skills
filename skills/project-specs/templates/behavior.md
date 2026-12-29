@@ -2,7 +2,9 @@
 
 ## Capabilities
 
-<!-- Preserve the capability YAML fields. Named subsections may group related capabilities. -->
+### [Feature area] ([Interfaces])
+
+<!-- Repeat per feature. Omit parentheses for a single-interface product and omit the heading for a single feature area. -->
 
 ```yaml
 # Repeat for each capability; use a stable verb-object name.

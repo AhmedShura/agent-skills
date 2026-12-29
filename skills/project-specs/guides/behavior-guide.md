@@ -2,9 +2,15 @@
 
 Behavior owns what the application can do: initiating sources, requirements for success, business rules, and externally observable effects. Architectural boundaries belong in engineering, data invariants in the data model, and presentation or failure messages in the interface or API contract.
 
-Use the [behavior template](../templates/behavior.md) for one repeatable YAML capability and the [shared writing guide](spec-writing-guide.md) for drafting and unresolved decisions. Apply template formatting to new documents and authorized structural alignment; preserve existing structure during targeted updates and resumed drafts, following the [shared structure rules](spec-writing-guide.md#follow-the-template-structure).
+Use the [behavior template](../templates/behavior.md) for the YAML fields and the [shared writing guide](spec-writing-guide.md) for drafting and unresolved decisions. Apply template formatting to new documents and authorized structural alignment; preserve existing structure during targeted updates and resumed drafts, following the [shared structure rules](spec-writing-guide.md#follow-the-template-structure).
 
-Place capability YAML under the required Capabilities section. Use Shared Rules for cross-capability business rules, naming affected capabilities. Omit the section when no rules are shared. Keep data invariants, presentation, and technical mechanisms in their owning specs.
+## Group capabilities by feature
+
+Under `## Capabilities`, give each feature area an unnumbered `###` heading and one YAML list. For a single area, use one list without a subheading.
+
+For products with multiple interfaces, name the applicable interfaces in each feature heading, e.g. `### Reports (CLI and web)` or `### Export (CLI only)`. For intended behavior, omit implementation status from headings. For a single area, state availability above the list. Note exceptions beside the affected capability. Describe each outcome once. Keep initiating actors and events in `sources`.
+
+Use Shared Rules for cross-capability business rules, naming affected capabilities. Omit the section when no rules are shared. Keep data invariants, presentation, and technical mechanisms in their owning specs.
 
 ## Name one outcome per capability
 
@@ -59,4 +65,4 @@ This illustrates the shape; its roles and rules are not product defaults.
 
 ## Review coverage
 
-Check every initiating source, permission, precondition, and observable outcome. Verify exact capability-name references from the interface and avoid duplicating stored-data constraints. Keep Open Questions outside the YAML fence; use the [shared open-question rules](spec-writing-guide.md#manage-unresolved-decisions).
+Check every YAML block. Verify that capability names are unique across groups and that interface availability, initiating sources, permissions, preconditions and outcomes are clear. Verify exact capability-name references from the interface and avoid duplicating stored-data constraints. Keep Open Questions outside the YAML fence; use the [shared open-question rules](spec-writing-guide.md#manage-unresolved-decisions).
